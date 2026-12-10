@@ -1,0 +1,5 @@
+scripts/py -m pytest -q  (2026-12-03, Stage 2 complete)
+182 passed in 49.34s
+Stage 2 files (rubric, suites, behavior, starter_check): 67 passed in 6.50s
+frontend: npm test -> 3 passed; npm run build clean
+browser: frontend/e2e/starter.mjs ok (screenshots/stage2_*.png)

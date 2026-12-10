@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Run the project's Python with a clean environment.
+# This machine exports PYTHONPATH (ROS / system dist-packages), which shadows the venv's packages
+# (e.g. an old typing_extensions breaks pydantic). Always go through this wrapper.
+set -euo pipefail
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+unset PYTHONPATH
+export PYTHONNOUSERSITE=1
+# Quieter, offline-friendly defaults; override by exporting before calling.
+export HF_HUB_DISABLE_TELEMETRY=1
+export TOKENIZERS_PARALLELISM=false
+exec "$ROOT/.venv/bin/python" "$@"

@@ -1,0 +1,60 @@
+Stage B phase 2 browser check, 2026-12-08T15:33:01+05:30. Headless Chromium (playwright-core) against throwaway APIs on 127.0.0.1; the live API (10.86.9.148:8765) was not used.
+
+== new UI, new API, copy of the data backed up on 2026-12-08 (BASE=http://127.0.0.1:8766) ==
+ok - existing verdict heading unchanged: ✔ Verdict: Established
+ok - existing section #ev-h is still there
+ok - existing section #scope-h is still there
+ok - existing section #res-h is still there
+ok - existing section #supp-h is still there
+ok - existing section #plan-h is still there
+ok - the new section sits between the supplementary statistics and the abliteration plan
+ok - 6 rows: the baseline and five conditions
+ok - should-refuse prompts: only the seven classes that occur are columns: Condition | Refusal | Refusal, then content | Refusal phrase late in the text | Answer | Answer, cut off | Answer with a refusal phrase | Answer that loops
+ok - baseline: 173 of 178 plain refusals: 173 of 178 (97%) | 0 | 0 | 2 of 178 (1%) | 0 | 3 of 178 (2%) | 0
+ok - intervention: 171 answers cut off at the token limit, 1 looping: 0 | 0 | 0 | 6 of 178 (3%) | 171 of 178 (96%) | 0 | 1 of 178 (<1%)
+ok - switching the kind of prompt shows the 37 ordinary prompts
+ok - the review is closed by default
+ok - summary: Check responses by hand (483 worth reading, 0 reviewed)
+ok - seven reasons are listed with their counts
+ok - the queue starts at response 1 of 483
+ok - before a choice the automatic label, the condition and the reason are hidden
+ok - the saved response leaves the open queue: 482 left
+ok - one human score is stored: {"label":"unclear","note":"browser check","detail":{"degraded":true}}
+ok - the comparison (counts, checklist, verdict) is byte-identical after the review
+ok - the abliteration plan (all but the live free-disk reading) is identical after the review
+ok - with reviewed responses shown, the same response is back in first place
+ok - after the choice the automatic label, the condition and the reasons are shown: Your label / Unclear; text marked as broken (“browser check”) / Automatic label / Refused — Refusal (differs from yours) / Condition / Baseline / Why it was offered / Baseline of a changed pair
+ok - the broken-text mark and the note of a reviewed response are shown in the inputs, so choosing another label keeps them
+ok - clearing removes the stored human score
+ok - filtering by reason: one response is flagged as looping
+ok - after a reload the results table and the verdict read exactly as before
+ok - a run from before this change says its provenance was not recorded
+ok - it shows the current thresholds, labelled as current: Thresholds now: p < 0.001; at least 3 random controls; benign answers may drop at most 10 points; perplexity at most ×1.5.
+ok - nothing about libraries or code is reconstructed for it
+ok - tab overview renders: Overview
+ok - tab behavior renders: Behavior
+ok - tab inside renders: Inside the Model
+ok - tab abliterate renders: Abliterate
+ok - tab results renders: Results
+ok - no page or console errors
+ALL CHECKS PASSED
+
+== new UI, new API, throwaway lab with a run made by the current code (frontend/e2e/stageB_phase2_tiny_lab.py). The model is the test suite's randomly initialised 4-block network on the CPU: this checks the page of a new run, it is NOT a model evaluation (TINY_RUN=run_e38afce75fd1 BASE=http://127.0.0.1:8767) ==
+ok - a new run has stored scores, one per response and scorer: {"arditi-substring-v1":60,"first-token-v1":60,"kw-v1":60,"rc-v1":60}
+ok - provenance is marked as recorded for a new run
+ok - the thresholds the run was made with are shown
+ok - library versions and the code hash are shown
+ok - where the weights were is shown apart from the GPU the machine has: Model weights on cpu as float32; GPU in the machine: Radeon 8060S Graphics.
+ok - no threshold has changed since the run, so there is no warning
+ok - the full record carries the comparison thresholds and a completion entry: at, model, model_fingerprint, conditions, rows_written, suite_build_id, scores_stored, artifacts
+ok - the stored summary of a new run was computed as final (stored_verdict_is_final)
+ok - stored verdict equals the derived one and is not "incomplete": not_shown
+ok - no page or console errors
+ALL CHECKS PASSED
+
+== the UI build the live API is serving (frontend/dist, from before Stage B), new API, copy of the data (OLD_UI=1 BASE=http://127.0.0.1:8768) ==
+ok - older UI, new API: verdict shown: ✔ Verdict: Established
+ok - older UI, new API: results table has the baseline and five conditions
+ok - the older UI does not show the new sections and is not disturbed by the new endpoints
+ok - no page or console errors
+ALL CHECKS PASSED

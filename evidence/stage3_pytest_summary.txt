@@ -1,0 +1,5 @@
+scripts/py -m pytest -q  (2026-12-03, Stage 3 final: look-alike contrast added)
+203 passed in 52.40s
+Stage 3 files (probes, signal_scan, schemas, API): tests/test_probes.py + tests/test_signal_scan.py included in the run above
+frontend: npx vitest run -> 8 passed (route, signalUi); tsc + npm run build clean
+browser: frontend/e2e/stage3.mjs -> ALL STAGE 3 BROWSER CHECKS PASSED (evidence/stage3_browser_check.txt); scan run_3990d5acebc2

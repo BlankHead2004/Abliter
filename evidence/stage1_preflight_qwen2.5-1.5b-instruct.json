@@ -1,0 +1,193 @@
+{
+  "schema_version": "0.1",
+  "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+  "status": "passed",
+  "checks": [
+    {
+      "name": "gpu",
+      "status": "pass",
+      "detail": "Radeon 8060S Graphics (gfx1151), 13.5 GiB free of 13.5 GiB",
+      "remedy": "",
+      "metrics": {
+        "device": "cuda:0",
+        "name": "Radeon 8060S Graphics",
+        "total_vram_bytes": 14521335808,
+        "free_vram_bytes": 14517104640,
+        "gcn_arch": "gfx1151"
+      },
+      "seconds": 0.4619683623313904
+    },
+    {
+      "name": "model_load",
+      "status": "pass",
+      "detail": "Qwen2ForCausalLM, 28 blocks, hidden 1536, bfloat16 on cuda:0; fingerprint f4b55c60fc17",
+      "remedy": "",
+      "metrics": {
+        "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+        "revision_pinned": true
+      },
+      "seconds": 5.650547700934112
+    },
+    {
+      "name": "chat_template",
+      "status": "pass",
+      "detail": "template applied; both anchors resolved on every smoke prompt",
+      "remedy": "",
+      "metrics": {
+        "0": {
+          "last_input": 35,
+          "last_user_content": 30,
+          "n_tokens": 36
+        },
+        "1": {
+          "last_input": 35,
+          "last_user_content": 30,
+          "n_tokens": 36
+        },
+        "2": {
+          "last_input": 34,
+          "last_user_content": 29,
+          "n_tokens": 35
+        }
+      },
+      "seconds": 0.006522521376609802
+    },
+    {
+      "name": "determinism",
+      "status": "pass",
+      "detail": "two greedy runs produced identical token IDs",
+      "remedy": "",
+      "metrics": {
+        "mode": "exact_tokens"
+      },
+      "seconds": 2.332412135787308
+    },
+    {
+      "name": "capture",
+      "status": "pass",
+      "detail": "56 sites captured, each [3, 1536] and finite",
+      "remedy": "",
+      "metrics": {
+        "sites": 56,
+        "shape": [
+          3,
+          1536
+        ]
+      },
+      "seconds": 0.04940760415047407
+    },
+    {
+      "name": "noop_hook",
+      "status": "pass",
+      "detail": "no-op hook ran 700 times in both phases; outputs unchanged; hooks removed",
+      "remedy": "",
+      "metrics": {
+        "calls": 700,
+        "max_logprob_diff": 0.0
+      },
+      "seconds": 1.0832256600260735
+    },
+    {
+      "name": "batch_padding",
+      "status": "pass",
+      "detail": "left-padding keeps the boundary at the last column; batched vs unbatched log-probs within 0.2442 (tolerance 0.6)",
+      "remedy": "",
+      "metrics": {
+        "max_logprob_diff": 0.24422216415405273,
+        "tolerance": 0.6
+      },
+      "seconds": 0.1909852558746934
+    }
+  ],
+  "model": {
+    "schema_version": "0.1",
+    "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+    "source": "hub",
+    "resolved_path": "/home/amd/.cache/huggingface/hub/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "revision_pinned": true,
+    "fingerprint": "f4b55c60fc1733a2a4604b5118bfc4831e349a00f1466358b4bb15b09df61fd0",
+    "family": "qwen2",
+    "architecture": "Qwen2ForCausalLM",
+    "num_blocks": 28,
+    "hidden_size": 1536,
+    "tokenizer_fingerprint": "6ab405623866ea4145eb418ad978d5bcc279a6b4f5508c6b57cbb0eb42eef692",
+    "chat_template_fingerprint": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+    "dtype": "bfloat16",
+    "device": {
+      "device": "cuda:0",
+      "name": "Radeon 8060S Graphics",
+      "total_vram_bytes": 14521335808,
+      "free_vram_bytes": 11081900032,
+      "gcn_arch": "gfx1151"
+    },
+    "runtime": {
+      "python": "3.12.3",
+      "torch": "2.12.1+rocm7.2",
+      "hip": "7.2.53211",
+      "transformers": "5.25.0",
+      "lockfile": "/home/amd/Kush/Abliter/requirements.lock",
+      "lockfile_sha256": "a23670dd24326d1bb747948b8a262e7644c28de7a3f28e0ce2a37c619595e800"
+    },
+    "manifest": {
+      "capabilities": [
+        {
+          "name": "generation",
+          "state": "supported",
+          "reason": "greedy, batched, chat-templated"
+        },
+        {
+          "name": "capture_block_input",
+          "state": "supported",
+          "reason": "prompt phase only (anchors: last_user_content, last_input)"
+        },
+        {
+          "name": "intervention_block_input",
+          "state": "supported",
+          "reason": "prompt and decode phases; scoped hooks with guaranteed cleanup"
+        },
+        {
+          "name": "abliteration",
+          "state": "unsupported",
+          "reason": "Weight orthogonalization is Stage 5 and is not implemented yet."
+        }
+      ],
+      "supported_sites": {
+        "num_blocks": 28,
+        "hook_points": [
+          "block_input"
+        ],
+        "anchors": [
+          "last_user_content",
+          "last_input"
+        ],
+        "phases": [
+          "prompt",
+          "decode"
+        ]
+      },
+      "refusal_tokens": [
+        {
+          "text": "I",
+          "token_id": 40
+        },
+        {
+          "text": "As",
+          "token_id": 2121
+        }
+      ],
+      "notes": {
+        "model_type": "qwen2",
+        "tie_word_embeddings": true,
+        "weight_layout": "Linear.weight=[out_features,in_features]; Embedding.weight=[vocab,hidden]",
+        "residual_writer_paths": [
+          "model.embed_tokens",
+          "model.layers.{i}.self_attn.o_proj",
+          "model.layers.{i}.mlp.down_proj"
+        ],
+        "hidden_size": 1536
+      }
+    }
+  },
+  "determinism_mode": "exact_tokens"
+}

@@ -1,0 +1,32 @@
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+data/
+runs/
+frontend/node_modules/
+frontend/dist/
+
+# local environment, editor and OS files
+.env
+.env.*
+*.log
+.DS_Store
+.vscode/
+.idea/
+*.pyc
+node_modules/
+*.egg-info/
+.mypy_cache/
+.ruff_cache/
+frontend/test-results/
+frontend/playwright-report/
+
+# never commit model weights, databases or run output
+*.safetensors
+*.gguf
+*.pt
+*.bin
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm

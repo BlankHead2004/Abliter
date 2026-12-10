@@ -1,0 +1,55 @@
+Stage B phase 2 (2026-12-08). Nothing deployed: the running API and worker were not restarted, frontend/dist was not rebuilt,
+the live database was only read.
+
+After phase 1 (the starting point of this phase)
+scripts/py -m pytest --ignore=tests/test_real_model.py -q -p no:cacheprovider     472 passed
+(cd frontend && npx vitest run)                                                   31 passed
+
+After phase 2
+scripts/py -m pytest --ignore=tests/test_real_model.py -q -p no:cacheprovider
+527 passed, 2 warnings in 136.89s
+  new: tests/test_evaluation.py 24, tests/test_scores_and_provenance.py 22, tests/test_stage4_runs.py +6,
+       tests/test_stage5_abliteration.py +2, tests/test_starter_check.py +1
+(cd frontend && npx tsc --noEmit)            clean
+(cd frontend && npx vitest run)              35 passed (+4)
+(cd frontend && npx vite build --outDir /tmp/lab-preview2/dist --emptyOutDir)   built (not into frontend/dist)
+
+Browser (headless Chromium, throwaway APIs on 127.0.0.1 with a copy of the backup; see stageB_phase2_browser_check.txt)
+frontend/e2e/stageB_phase2.mjs    50 checks passed in three set-ups: new UI on the copied data (36), new UI on a run made by the
+                                  current code with the random 4-block test model (10), the UI build the live API serves against
+                                  the new API (4)
+frontend/e2e/stageB_phase1.mjs    passed again on the new build (the phase 1 section is unaffected)
+
+Historical results
+scripts/py tests/golden_history.py check
+71 runs checked against the current code. New fields (allowed): 1 (comparison.supplementary, from phase 1). Changed or removed: 0
+  (phase 2 added no field to any existing view; the list of allowed new fields was not extended)
+scripts/py tests/golden_history.py check --live http://10.86.9.148:8765      (GET requests only; the API still runs the old code)
+71 runs checked against the running API. New fields: 0. Changed or removed: 0
+scripts/py scripts/backup_data.py --verify ../Abliter-backups/2026-12-08-pre-stage-b
+everything_in_the_backup_is_unchanged: true (71/71 runs, 11059/11059 responses, 180/180 artifacts, 3/3 models, 196/196 files;
+tables_added_since: none; added since the backup by normal use of the live app, already there at the end of phase 1: 1 run
+run_6cd0737a45ce, 180 responses, 5 artifacts)
+
+Measured on a copy of the backup (tests/test_evaluation.py, tests/test_scores_and_provenance.py)
+- re-scoring all 11,059 stored rows with the current kw-v1 rubric reproduces the stored label, rule and explanation: 0 differences
+- every response class maps to the label its row already has: 0 rows move between labels
+- opening the copied database with the new code adds the tables scores and provenance and the index scores_scorer, and changes
+  no row of runs, responses, artifacts or models; PRAGMA integrity_check: ok
+- storing scores for and reviewing a historical run in the copy writes 6,648 rows to scores (1,662 responses x 4 scorers) and
+  nothing else; it took 2.2 s
+- the source from before Stage B (source-before-stage-b.tar.gz) reads the migrated copy: 71 runs, 1,662 rows, verdict
+  "established" for run_a2e39d50d0b4
+
+Live system, read only, at the end of the phase
+API pid 3531673 (started Dec 7 19:16) and worker pid 3545812 (started Dec 7 19:42) still running, not restarted; no queued or
+running run; live tables: artifacts, models, responses, runs, worker (no scores, no provenance); frontend/dist hash
+85759ee6f6779cf016e2c9fc1d626a381e3f596537412297bf1e2b9401010a6d (unchanged); git: no commits.
+
+Not run (unverified by this phase)
+- No experiment was run on a real model with the new code. Provenance, stored scores and the final stored verdict of a NEW run
+  are verified only with the test suite's randomly initialised 4-block model on the CPU. The first real run after deployment
+  is the first real-model evidence.
+- tests/test_real_model.py (7 tests; needs the pinned Qwen model on the GPU, which the live worker is using)
+- frontend/e2e/flow.mjs, import.mjs, restart_cancel.mjs, starter.mjs, stage3.mjs, stage4.mjs, stage5.mjs, stage5_tab.mjs
+- The new UI was not checked in Firefox or Safari, or with a screen reader.

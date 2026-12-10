@@ -1,0 +1,4 @@
+scripts/py -m pytest -q --ignore=tests/test_real_model.py
+294 passed, 2 warnings in 93.25s
+scripts/py -m pytest -q tests/test_real_model.py
+7 passed, 2 warnings in 23.01s

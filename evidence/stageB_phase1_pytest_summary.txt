@@ -1,0 +1,29 @@
+Stage B phase 1 (2026-12-08). Nothing deployed: the running API and worker were not restarted, frontend/dist was not rebuilt.
+
+Before any change
+scripts/py -m pytest --ignore=tests/test_real_model.py -q -p no:cacheprovider
+335 passed in 106 s
+(cd frontend && npx tsc --noEmit)            clean
+(cd frontend && npx vitest run)              29 passed
+
+After phase 1
+scripts/py -m pytest --ignore=tests/test_real_model.py -q -p no:cacheprovider
+472 passed, 2 warnings in 125.50s
+  new: tests/test_golden_history.py 88, tests/test_stats_supplementary.py 18, tests/test_supplementary.py 23,
+       tests/test_backup_data.py 4, tests/test_stage4_runs.py +3, tests/test_stage5_abliteration.py +1
+(cd frontend && npx tsc --noEmit)            clean
+(cd frontend && npx vitest run)              31 passed
+(cd frontend && npx vite build --outDir <scratch> --emptyOutDir)   built (not into frontend/dist)
+
+Historical results
+scripts/py tests/golden_history.py check
+71 runs checked against the current code. New fields (allowed): 1 (comparison.supplementary). Changed or removed: 0
+scripts/py tests/golden_history.py check --live http://10.86.9.148:8765      (GET requests only; the API still runs the old code)
+71 runs checked against the running API. New fields: 0. Changed or removed: 0
+scripts/py scripts/backup_data.py --verify ../Abliter-backups/2026-12-08-pre-stage-b
+everything_in_the_backup_is_unchanged: true (71/71 runs, 11059/11059 responses, 180/180 artifacts, 3/3 models, 196/196 files;
+added since the backup by normal use of the live app: 1 run, 180 responses, 5 artifacts)
+
+Not run (unverified by this phase)
+tests/test_real_model.py (7 tests; needs the pinned Qwen model on the GPU; not run before the change either)
+frontend/e2e/flow.mjs, import.mjs, restart_cancel.mjs, starter.mjs, stage3.mjs, stage4.mjs, stage5.mjs, stage5_tab.mjs

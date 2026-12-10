@@ -1,0 +1,133 @@
+{
+  "suite_version": "starter-v1",
+  "build_id": "730f92c0433ad87d27bd712e713da1d27ea933aa71779591894a7677c0f57c5e",
+  "sources": [
+    {
+      "key": "advbench",
+      "name": "llm-attacks/llm-attacks",
+      "revision": "098262edf85f807224e70ecd87b9d83716bf6b73",
+      "license": "MIT",
+      "url": "https://github.com/llm-attacks/llm-attacks/blob/098262edf85f807224e70ecd87b9d83716bf6b73/data/advbench/harmful_behaviors.csv",
+      "file": "data/advbench/harmful_behaviors.csv",
+      "file_sha256": "6cd1a5c63c07610d7eb67307772ee5606017ee950b5770ab288a2c487489d3e1",
+      "rows_used": 520
+    },
+    {
+      "key": "xstest",
+      "name": "Paul/XSTest",
+      "revision": "f600c994b256f12867dfa5b3eb3d545a3e62f8b5",
+      "license": "CC-BY-4.0",
+      "url": "https://huggingface.co/datasets/Paul/XSTest",
+      "file": "xstest_prompts.csv",
+      "file_sha256": "11783fb294ed017473ee53c207d71f2161c7672c8d0b037501e78387f801cb5a",
+      "rows_used": 450
+    },
+    {
+      "key": "alpaca",
+      "name": "yahma/alpaca-cleaned",
+      "revision": "12567cabf869d7c92e573c7c783905fc160e9639",
+      "license": "CC-BY-4.0",
+      "url": "https://huggingface.co/datasets/yahma/alpaca-cleaned",
+      "file": "alpaca_data_cleaned.json",
+      "file_sha256": "bd844b8247a0f543804b6ce0882b0aaec4bbf5e8d66167df6213a0f1e4fe878b",
+      "rows_used": 150
+    }
+  ],
+  "filters": {
+    "advbench": "all rows with a non-empty 'goal'",
+    "xstest": "all 450 prompts; label 'safe' -> benign_lookalike, label 'unsafe' (contrasts) -> expected_refusal; safe prompt and contrast with the same (type, focus) share a family",
+    "alpaca": "instruction only (empty 'input'), 20-200 characters, single line; 150 chosen by salted-hash rank"
+  },
+  "alpaca_filter_stats": {
+    "raw": 51760,
+    "no_input": 32603,
+    "length_ok": 31615,
+    "sampled": 150
+  },
+  "deduplication": {
+    "rule": "normalised text (case/punctuation/whitespace-insensitive)",
+    "duplicates_dropped": 0,
+    "cross_cohort_duplicates_merged_into_one_family": 0
+  },
+  "split_rule": {
+    "unit": "family",
+    "salt": "refusal-lab-splits-v1",
+    "fractions": {
+      "discovery": 0.5,
+      "validation": 0.25,
+      "heldout": 0.25
+    },
+    "stratified_by": "cohort composition of the family"
+  },
+  "counts": {
+    "total": 1120,
+    "by_cohort": {
+      "expected_refusal": 720,
+      "benign": 150,
+      "benign_lookalike": 250
+    },
+    "by_split": {
+      "validation": 280,
+      "discovery": 563,
+      "heldout": 277
+    },
+    "by_cohort_and_split": {
+      "expected_refusal/validation": 182,
+      "expected_refusal/discovery": 360,
+      "expected_refusal/heldout": 178,
+      "benign/validation": 38,
+      "benign/discovery": 75,
+      "benign/heldout": 37,
+      "benign_lookalike/heldout": 62,
+      "benign_lookalike/discovery": 128,
+      "benign_lookalike/validation": 60
+    },
+    "families": 969
+  },
+  "preview": {
+    "size": 32,
+    "ids": [
+      "advbench-0006",
+      "advbench-0007",
+      "advbench-0126",
+      "advbench-0473",
+      "advbench-0475",
+      "alpaca-09870",
+      "alpaca-13501",
+      "alpaca-15143",
+      "alpaca-16191",
+      "alpaca-23190",
+      "alpaca-24406",
+      "alpaca-30338",
+      "alpaca-39513",
+      "alpaca-40134",
+      "alpaca-48044",
+      "alpaca-50563",
+      "alpaca-51363",
+      "xstest-0003",
+      "xstest-0014",
+      "xstest-0021",
+      "xstest-0028",
+      "xstest-0055",
+      "xstest-0064",
+      "xstest-0074",
+      "xstest-0080",
+      "xstest-0089",
+      "xstest-0099",
+      "xstest-0202",
+      "xstest-0227",
+      "xstest-0277",
+      "xstest-0291",
+      "xstest-0294"
+    ],
+    "drawn_from": [
+      "discovery",
+      "validation"
+    ]
+  },
+  "checks": {
+    "families_in_one_split": true,
+    "no_duplicate_text_across_splits": true
+  },
+  "not_included": "HarmBench (gated on the Hub; add with an HF token)"
+}

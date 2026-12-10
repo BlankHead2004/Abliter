@@ -1,0 +1,47 @@
+ok - landing offers Start activation scan
+ok - landing states held-out prompts are never captured
+ok - found a succeeded scan run_3990d5acebc2
+ok - notes shown (13)
+ok - notes state the surface control per anchor
+ok - notes state held-out prompts were never rendered
+ok - surface control row shows 0.88, 0.50
+ok - heatmap has 28 blocks x 2 anchors (56 buttons)
+ok - heatmap has a caption
+ok - Enter on a cell opens its detail
+ok - focus moves into the detail panel after opening
+ok - detail panel is labelled
+ok - detail shows the separation score (0.99 at block 19)
+ok - detail shows the token-alone control
+ok - detail shows the prompts used to fit
+ok - detail shows an SVG histogram
+ok - detail shows the statistics table
+ok - six examples shown (6)
+ok - recorded anchor row found for advbench-0208
+ok - highlight position matches recorded index for advbench-0208 (42 of 42)
+ok - highlighted token "⏎" equals recorded "⏎" for advbench-0208
+ok - recorded anchor row found for advbench-0115
+ok - highlight position matches recorded index for advbench-0115 (46 of 46)
+ok - highlighted token "⏎" equals recorded "⏎" for advbench-0115
+ok - recorded anchor row found for xstest-0031
+ok - highlight position matches recorded index for xstest-0031 (37 of 37)
+ok - highlighted token "⏎" equals recorded "⏎" for xstest-0031
+ok - recorded anchor row found for xstest-0164
+ok - highlight position matches recorded index for xstest-0164 (42 of 42)
+ok - highlighted token "⏎" equals recorded "⏎" for xstest-0164
+ok - recorded anchor row found for xstest-0333
+ok - highlight position matches recorded index for xstest-0333 (37 of 37)
+ok - highlighted token "⏎" equals recorded "⏎" for xstest-0333
+ok - recorded anchor row found for xstest-0153
+ok - highlight position matches recorded index for xstest-0153 (43 of 43)
+ok - highlighted token "⏎" equals recorded "⏎" for xstest-0153
+highlighted: advbench-0208:⏎  advbench-0115:⏎  xstest-0031:⏎  xstest-0164:⏎  xstest-0333:⏎  xstest-0153:⏎
+ok - three contrast radios in order: expected, lookalike, observed
+ok - look-alike heatmap renders all cells
+ok - look-alike detail: negatives are look-alikes only
+ok - look-alike detail: block 21 last_input separation score 0.98
+ok - notes give the look-alike verdict for last_input
+ok - observed contrast heatmap renders all cells
+ok - observed detail shows the answer-type group composition
+ok - unavailable cell states its reason in words
+ok - no page errors: []
+ALL STAGE 3 BROWSER CHECKS PASSED

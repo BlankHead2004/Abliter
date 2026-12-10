@@ -1,0 +1,42 @@
+ok - landing shows three technique cards
+ok - ablation and addition cards have diagrams with text alternatives
+ok - abliteration card is shown as not available
+ok - landing offers Start site search
+ok - site search is enabled with a model loaded and a scan chosen
+ok - found a finished site search run_4b1bd4c2809e
+ok - intervention heatmap reuses the heatmap component (cells are buttons)
+ok - heatmap has a caption
+ok - 3 shortlisted squares carry the word Shortlisted in their accessible name
+ok - 44 excluded squares are labelled in words
+ok - every excluded square shows ✕
+   (1 square(s) not tested)
+ok - Enter on the rank-1 square opens its detail: Block 21, last_input — Shortlisted (#1)
+ok - detail shows the side-effect number
+ok - held-out is available for a shortlisted site
+ok - held-out cannot start before the explicit confirmation
+ok - held-out can start once confirmed
+ok - an impossible block number disables the button
+ok - and explains why
+ok - a valid custom scope re-enables it
+ok - ablation offers 20 extra directions from other sites that passed
+ok - extra directions are not offered for addition
+ok - found a finished intervention run run_a2e39d50d0b4
+ok - notes shown first (8)
+ok - notes report the no-op check
+ok - notes report the random-direction controls
+ok - notes state the rubric is not yet validated against hand labels
+ok - scope diagram is a static SVG with a text alternative
+ok - diagram's accessible name states the source block
+ok - results table lists baseline, no-op, tested and controls (6 rows)
+ok - the tested row shows percentage-point change
+ok - the tested row shows its 95% interval and McNemar p-value
+ok - verdict heading is shown: ✔ Verdict: Established
+ok - evidence checklist lists 10 checks
+ok - every check states its result in words
+ok - independent-scorer table is offered
+ok - abliteration plan states which tensors change: ✔ Evidence supports the edit Remove 2 directions (one subspace) from 57 tensors:
+ok - plan pins the direction by scan id and hash
+ok - filter shows only prompts that stopped refusing (10 on this page)
+ok - first card goes Refused -> Answered
+ok - no page errors
+stage 4 browser walkthrough passed

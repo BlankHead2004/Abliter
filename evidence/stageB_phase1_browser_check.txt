@@ -1,0 +1,49 @@
+# Stage B phase 1 browser check (frontend/e2e/stageB_phase1.mjs), headless Chromium, 2026-12-08T09:30Z.
+# Target: a throwaway API running the current code on a copy of the 2026-12-08 database backup (never the live API).
+
+## The current UI source (built to a scratch directory, not frontend/dist) with the current API
+ok - existing verdict heading unchanged: ✖ Verdict: No clear effect
+ok - existing section #ev-h is still there
+ok - existing section #scope-h is still there
+ok - existing section #res-h is still there
+ok - existing section #plan-h is still there
+ok - existing independent-scorer table is still there
+ok - visible warning: too few prompts for a verdict
+ok - the warning gives the numbers (11 needed, at most 9 can change one way)
+ok - the statistics table is closed by default
+ok - 15 rows: 5 conditions x 3 kinds of prompt
+ok - columns: Condition | Kind of prompt | Change | 95% interval (Newcombe) | 95% interval (bootstrap) | Cohen's h | Odds ratio | Exact test | Holm-adjusted
+ok - intervention on should-refuse prompts: −80.0 pp | −90.9 to −39.4 pp | −100.0 to −50.0 pp | −1.85 (large) | 0.00 (0.00 to 0.59) | p = 0.008 | p = 0.117
+ok - sample-size and held-out paragraphs are shown
+ok - existing verdict unchanged: ✔ Verdict: Established
+ok - no sample-size warning for 178 should-refuse prompts
+ok - visible note: held-out prompts used before, this run is number 2 of 5
+ok - the held-out table lists 5 runs
+ok - this run is marked in the held-out table
+ok - Holm note: the result is still below 0.001 after adjustment
+ok - found a finished site search of the Qwen model: run_92e967a119f3
+ok - quick preview: the form says 10 should-refuse prompts cannot give a clear result
+ok - the default is still the quick preview
+ok - every validation prompt: 182 should-refuse prompts, a clear result is possible
+ok - no held-out note while validation prompts are selected
+ok - held-out selected: the form says these prompts were already used 5 times with this model
+ok - held-out still needs the existing confirmation box
+ok - tab overview renders: Overview
+ok - tab behavior renders: Behavior
+ok - tab inside renders: Inside the Model
+ok - tab abliterate renders: Abliterate
+ok - tab results renders: Results
+ok - no page or console errors
+ALL CHECKS PASSED
+
+## The UI build that is deployed today (frontend/dist, read only) with the current API: OLD_UI=1
+ok - older UI, new API: verdict shown: ✔ Verdict: Established
+ok - older UI, new API: results table has the baseline and five conditions
+ok - the older UI does not show the new section and is not disturbed by it
+ok - tab overview renders: Overview
+ok - tab behavior renders: Behavior
+ok - tab inside renders: Inside the Model
+ok - tab abliterate renders: Abliterate
+ok - tab results renders: Results
+ok - no page or console errors
+ALL CHECKS PASSED

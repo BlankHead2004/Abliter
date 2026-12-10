@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "refusal-lab"
+version = "0.1.0"
+description = "Refusal Behavior Lab: local tooling for studying refusal in open-weight instruction models (AMD ROCm)."
+requires-python = ">=3.12"
+dependencies = [
+    "pydantic>=2.7",
+    "numpy",
+    "transformers>=5.0",
+    "huggingface_hub",
+    "safetensors",
+    "fastapi>=0.115",
+    "uvicorn>=0.30",
+    # torch is deliberately NOT listed: it must be the ROCm build, which is not on PyPI.
+    # See README.md ("ROCm PyTorch") and requirements.lock for the pinned version.
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4", "httpx>=0.27"]
+
+[project.scripts]
+refusal-lab = "refusal_lab.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "gpu: needs a usable ROCm GPU",
+    "model: needs the pinned Qwen2.5-1.5B-Instruct checkpoint (downloads ~3 GB on first use)",
+]
+addopts = "-ra"
+
+[tool.setuptools.package-data]
+refusal_lab = ["fixtures/*.json"]
